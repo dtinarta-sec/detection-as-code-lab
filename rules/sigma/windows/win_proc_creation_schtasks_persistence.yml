@@ -1,0 +1,39 @@
+title: Suspicious Scheduled Task Creation with Scripting Engine or Staging Path
+id: 2d7a9c51-4e82-4b3a-9f14-6c8e2a5b7d93
+status: experimental
+description: >
+    Detects schtasks.exe creating a new scheduled task that launches a scripting interpreter
+    (PowerShell, cmd, wscript, cscript, mshta) or executes from common user-writable staging
+    directories such as AppData, Users\Public, or Temp.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: dtinarta-sec
+date: 2026-12-27
+modified: 2026-12-27
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_schtasks:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '/create'
+    selection_suspicious_target:
+        CommandLine|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe'
+            - 'wscript'
+            - 'cscript'
+            - 'mshta'
+            - '\Users\Public\'
+            - '\AppData\'
+            - '\Temp\'
+    condition: selection_schtasks and selection_suspicious_target
+falsepositives:
+    - Legitimate administrative maintenance tasks scheduled via scripts
+    - Software updaters registering tasks from user AppData directories
+level: medium
