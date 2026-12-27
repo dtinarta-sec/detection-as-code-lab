@@ -1,0 +1,35 @@
+title: Potential Linux Interactive Reverse Shell Execution
+id: c4e18b73-9a26-4f5d-8b31-7e9d4a2c6f18
+status: experimental
+description: >
+    Detects common Linux reverse shell command-line patterns such as Bash /dev/tcp redirection,
+    named pipe (mkfifo) relays, or Netcat interactive shell flags (-e /bin/sh or /bin/bash).
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+author: dtinarta-sec
+date: 2026-12-27
+modified: 2026-12-27
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_dev_tcp:
+        CommandLine|contains: '/dev/tcp/'
+    selection_relay_cmd:
+        CommandLine|contains:
+            - 'nc -e '
+            - 'ncat -e '
+            - 'mkfifo '
+    selection_shell_path:
+        CommandLine|contains:
+            - '/bin/sh'
+            - '/bin/bash'
+            - '/bin/dash'
+    condition: selection_dev_tcp or (selection_relay_cmd and selection_shell_path)
+falsepositives:
+    - Authorized penetration testing or red-team exercises
+    - Rare DevOps troubleshooting scripts using /dev/tcp health checks
+level: high

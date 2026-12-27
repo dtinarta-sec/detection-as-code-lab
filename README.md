@@ -52,10 +52,29 @@ detection-as-code-lab/
 ## Roadmap & Progress
 
 - [x] **Phase 1:** Repository foundation, folder architecture, PR checklist, and Git workflow
-- [ ] **Phase 2:** First Sigma & YARA rules + local validation and multi-SIEM compilation
-- [ ] **Phase 3:** Automated GitHub Actions CI/CD quality gates
+- [x] **Phase 2:** First Sigma & YARA rules + local validation and multi-SIEM compilation (Splunk SPL & Sentinel KQL)
+- [ ] **Phase 3:** Automated GitHub Actions CI/CD quality gates (+ Elastic & Google SecOps YARA-L)
 - [ ] **Phase 4:** Automated True Positive / False Positive testing + SIEM tuning case study
 - [ ] **Phase 5:** Automated MITRE ATT&CK Navigator coverage map + upstream SigmaHQ contribution
+
+---
+
+## Local Usage
+
+```powershell
+# 1. Create and activate virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2. Install Detection-as-Code dependencies
+pip install -r requirements.txt
+
+# 3. Validate all Sigma & YARA rules against repository standards
+python scripts/validate_rules.py
+
+# 4. Compile Sigma rules into Splunk SPL and Microsoft Sentinel KQL
+python scripts/compile_sigma.py
+```
 
 ---
 

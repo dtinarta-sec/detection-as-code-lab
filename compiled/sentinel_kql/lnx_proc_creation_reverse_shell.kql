@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where ProcessCommandLine contains "/dev/tcp/" or ((ProcessCommandLine contains "nc -e " or ProcessCommandLine contains "ncat -e " or ProcessCommandLine contains "mkfifo ") and (ProcessCommandLine contains "/bin/sh" or ProcessCommandLine contains "/bin/bash" or ProcessCommandLine contains "/bin/dash"))

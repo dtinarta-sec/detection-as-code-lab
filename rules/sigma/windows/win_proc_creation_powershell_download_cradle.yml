@@ -1,0 +1,45 @@
+title: Suspicious PowerShell Download Cradle Execution
+id: 8f3c2a14-7b5e-4d91-a6e2-3c1f9b4d8e21
+status: experimental
+description: >
+    Detects PowerShell executing common in-memory download cradles (such as Net.WebClient
+    DownloadString/DownloadFile or Invoke-Expression combined with an HTTP/HTTPS URL),
+    a technique frequently used by attackers to stage payloads without touching disk.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://attack.mitre.org/techniques/T1105/
+author: dtinarta-sec
+date: 2026-12-27
+modified: 2026-12-27
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.command_and_control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_download:
+        CommandLine|contains:
+            - 'DownloadString'
+            - 'DownloadFile'
+            - 'Net.WebClient'
+            - 'Invoke-WebRequest'
+            - 'iwr '
+            - 'Invoke-Expression'
+            - 'IEX '
+            - 'IEX('
+    selection_url:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+    condition: selection_img and selection_download and selection_url
+falsepositives:
+    - Legitimate IT automation, package managers (e.g., Chocolatey), or developer install scripts
+    - Software deployment tools downloading configuration scripts over HTTPS
+level: high
