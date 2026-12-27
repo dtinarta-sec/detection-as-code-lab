@@ -18,14 +18,17 @@ logsource:
 detection:
     selection_dev_tcp:
         CommandLine|contains: '/dev/tcp/'
-    selection_netcat_shell:
+    selection_relay_cmd:
         CommandLine|contains:
             - 'nc -e '
             - 'ncat -e '
             - 'mkfifo '
-        CommandLine|contains|all:
-            - '/bin/'
-    condition: selection_dev_tcp or selection_netcat_shell
+    selection_shell_path:
+        CommandLine|contains:
+            - '/bin/sh'
+            - '/bin/bash'
+            - '/bin/dash'
+    condition: selection_dev_tcp or (selection_relay_cmd and selection_shell_path)
 falsepositives:
     - Authorized penetration testing or red-team exercises
     - Rare DevOps troubleshooting scripts using /dev/tcp health checks

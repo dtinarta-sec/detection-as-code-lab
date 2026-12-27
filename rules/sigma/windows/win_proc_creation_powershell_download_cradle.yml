@@ -29,8 +29,11 @@ detection:
             - 'DownloadString'
             - 'DownloadFile'
             - 'Net.WebClient'
+            - 'Invoke-WebRequest'
+            - 'iwr '
             - 'Invoke-Expression'
             - 'IEX '
+            - 'IEX('
     selection_url:
         CommandLine|contains:
             - 'http://'
