@@ -1,0 +1,29 @@
+title: Short Descriptive Title of Suspicious Behavior
+id: 00000000-0000-0000-0000-000000000000 # Replace with a unique UUID v4
+status: experimental
+description: >
+    Explain what attacker technique this rule detects, how it appears in telemetry,
+    and why it indicates potentially malicious activity.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: dtinarta-sec
+date: 2026-12-27
+modified: 2026-12-27
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - '-enc'
+            - 'DownloadString'
+    filter_legitimate:
+        ParentImage|endswith: '\trusted_admin_tool.exe'
+    condition: selection and not filter_legitimate
+falsepositives:
+    - Legitimate administrative or software deployment scripts
+level: medium

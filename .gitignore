@@ -1,0 +1,27 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Environment & local secrets (never commit API keys or tokens!)
+.env
+.env.*
+*.key
+*.pem
+
+# Temporary test outputs & extracted malware/log scratch data
+tmp/
+*.tmp
+*.log
+samples_quarantine/
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
